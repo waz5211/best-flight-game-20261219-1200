@@ -31,17 +31,17 @@ export function drawHud(ctx, view, state) {
   const { width } = view;
 
   // Primary flight readouts, top-left.
-  panelBox(ctx, 16, 16, 264, 104);
+  panelBox(ctx, 16, 16, 264, 118);
   readout(ctx, 30, 40, 'ALT', String(Math.max(0, Math.round(state.alt))), 'ft');
   readout(ctx, 150, 40, 'SPD', String(Math.round(state.speedKt)), 'kt');
   readout(ctx, 30, 92, 'HDG', String(Math.round(wrapDegrees(state.heading))).padStart(3, '0'), `° ${headingLabel(state.heading)}`);
   readout(ctx, 150, 92, 'V/S', `${state.verticalSpeedFpm >= 0 ? '+' : ''}${Math.round(state.verticalSpeedFpm / 10) * 10}`, 'fpm');
 
   // Throttle / fuel / hull bars under the readouts.
-  panelBox(ctx, 16, 128, 264, 92);
-  bar(ctx, 30, 146, 224, 'THROTTLE', state.throttle, '#ffd23e', `${Math.round(state.throttle * 100)}%`);
-  bar(ctx, 30, 172, 224, 'FUEL', state.fuel / 100, state.fuel < 22 ? '#ff5a4e' : '#57d977', `${Math.round(state.fuel)}%`);
-  bar(ctx, 30, 198, 224, 'HULL', state.hull / 100, state.hull < 35 ? '#ff5a4e' : '#6ec6ff', `${Math.round(state.hull)}%`);
+  panelBox(ctx, 16, 142, 264, 92);
+  bar(ctx, 30, 160, 224, 'THROTTLE', state.throttle, '#ffd23e', `${Math.round(state.throttle * 100)}%`);
+  bar(ctx, 30, 186, 224, 'FUEL', state.fuel / 100, state.fuel < 22 ? '#ff5a4e' : '#57d977', `${Math.round(state.fuel)}%`);
+  bar(ctx, 30, 212, 224, 'HULL', state.hull / 100, state.hull < 35 ? '#ff5a4e' : '#6ec6ff', `${Math.round(state.hull)}%`);
 
   drawMissionBanner(ctx, view, state);
   drawMinimap(ctx, view, state);
